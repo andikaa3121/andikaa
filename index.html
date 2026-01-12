@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antrian SPMB - SMA Negeri 1 Magetan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-school"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>SMA Negeri 1 Magetan</h1>
+                    <h2>Sistem Antrian SPMB</h2>
+                </div>
+            </div>
+            <div class="datetime">
+                <div id="date"></div>
+                <div id="time"></div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-cogs"></i> Panel Kontrol Antrian</h3>
+                </div>
+                
+                <div class="control-section">
+                    <h4><i class="fas fa-sliders-h"></i> Pengaturan Antrian</h4>
+                    
+                    <div class="control-group">
+                        <label for="queueNumber"><i class="fas fa-hashtag"></i> Nomor Antrian Saat Ini</label>
+                        <div class="queue-input">
+                            <button class="queue-btn minus" id="decrementQueue"><i class="fas fa-minus"></i></button>
+                            <input type="number" id="queueNumber" value="101" min="1">
+                            <button class="queue-btn plus" id="incrementQueue"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="operatorSelect"><i class="fas fa-user-tie"></i> Pilih Operator</label>
+                        <select id="operatorSelect">
+                            <option value="1">Operator 1 - Pendaftaran</option>
+                            <option value="2">Operator 2 - Verifikasi Berkas</option>
+                            <option value="3">Operator 3 - Tes Akademik</option>
+                            <option value="4">Operator 4 - Wawancara</option>
+                            <option value="5">Operator 5 - Tes Kesehatan</option>
+                            <option value="6">Operator 6 - Pengumuman Hasil</option>
+                            <option value="7">Operator 7 - Konsultasi</option>
+                            <option value="8">Operator 8 - Administrasi</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label><i class="fas fa-bullhorn"></i> Panggil Antrian</label>
+                        <button class="call-btn" id="callButton">
+                            <i class="fas fa-bullhorn"></i> PANGGIL ANTRIAN
+                        </button>
+                        <button class="repeat-btn" id="repeatButton">
+                            <i class="fas fa-redo"></i> ULANGI PANGGILAN
+                        </button>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label><i class="fas fa-volume-up"></i> Pengaturan Suara</label>
+                        <div class="voice-controls">
+                            <div class="volume-control">
+                                <i class="fas fa-volume-down"></i>
+                                <input type="range" id="volumeControl" min="0" max="100" value="70">
+                                <i class="fas fa-volume-up"></i>
+                            </div>
+                            <div class="voice-speed">
+                                <span>Kecepatan Suara:</span>
+                                <button class="speed-btn active" data-speed="0.8">Lambat</button>
+                                <button class="speed-btn" data-speed="1.0">Normal</button>
+                                <button class="speed-btn" data-speed="1.2">Cepat</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="history-section">
+                    <h4><i class="fas fa-history"></i> Riwayat Panggilan</h4>
+                    <div class="history-list" id="historyList">
+                        <!-- Riwayat panggilan akan muncul di sini -->
+                        <div class="empty-history">
+                            <i class="fas fa-clock"></i>
+                            <p>Belum ada riwayat panggilan</p>
+                        </div>
+                    </div>
+                    <button class="clear-btn" id="clearHistory">
+                        <i class="fas fa-trash"></i> Hapus Riwayat
+                    </button>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <div class="display-section">
+                    <div class="display-header">
+                        <h3><i class="fas fa-desktop"></i> Layar Informasi Antrian</h3>
+                    </div>
+                    
+                    <div class="current-display">
+                        <div class="current-label">ANTRIAN YANG DIPANGGIL</div>
+                        <div class="current-number" id="currentNumber">-</div>
+                        <div class="current-operator" id="currentOperator">-</div>
+                        <div class="current-time" id="currentTime">-</div>
+                    </div>
+                    
+                    <div class="next-display">
+                        <h4><i class="fas fa-forward"></i> Antrian Selanjutnya</h4>
+                        <div class="next-number" id="nextNumber">102</div>
+                    </div>
+                    
+                    <div class="operators-section">
+                        <h4><i class="fas fa-users"></i> Status Operator</h4>
+                        <div class="operators-grid" id="operatorsGrid">
+                            <!-- Operator status akan diisi oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="announcement-section">
+                    <h4><i class="fas fa-info-circle"></i> Pengumuman</h4>
+                    <div class="announcement-content">
+                        <p>Selamat datang di Sistem Antrian SPMB SMA Negeri 1 Magetan. Silakan ambil nomor antrian dan tunggu panggilan.</p>
+                        <p><strong>Jam Pelayanan:</strong> Senin - Jumat, 08:00 - 15:00 WIB</p>
+                        <p><strong>Lokasi:</strong> Gedung A, Lantai 1 SMA Negeri 1 Magetan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 SMA Negeri 1 Magetan - Sistem Antrian SPMB. Hak Cipta Dilindungi.</p>
+            <p class="footer-note">Developed by Web Developer Professional</p>
+        </footer>
+    </div>
+
+    <!-- Audio untuk suara panggilan -->
+    <audio id="callSound" src="https://assets.mixkit.co/active_storage/sfx/257/257-preview.mp3"></audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
